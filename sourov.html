@@ -1,0 +1,2145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CourseHub Pro - Premium Online Learning Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-tertiary: #f1f3f5;
+            --text-primary: #000000;
+            --text-secondary: #666666;
+            --text-tertiary: #999999;
+            --accent: #000000;
+            --accent-hover: #333333;
+            --border: #e0e0e0;
+            --card-shadow: rgba(0, 0, 0, 0.08);
+            --card-shadow-hover: rgba(0, 0, 0, 0.15);
+            --premium-gradient: linear-gradient(135deg, #000000 0%, #434343 100%);
+            --success: #28a745;
+            --warning: #ffc107;
+            --info: #17a2b8;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0d0d0d;
+            --bg-secondary: #1a1a1a;
+            --bg-tertiary: #242424;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --text-tertiary: #808080;
+            --accent: #ffffff;
+            --accent-hover: #e0e0e0;
+            --border: #333333;
+            --card-shadow: rgba(255, 255, 255, 0.03);
+            --card-shadow-hover: rgba(255, 255, 255, 0.08);
+            --premium-gradient: linear-gradient(135deg, #ffffff 0%, #b0b0b0 100%);
+            --success: #4caf50;
+            --warning: #ffb300;
+            --info: #29b6f6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Premium Badge */
+        .premium-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.3rem 0.8rem;
+            background: var(--premium-gradient);
+            color: var(--bg-primary);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .premium-icon {
+            width: 14px;
+            height: 14px;
+            fill: var(--bg-primary);
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--bg-primary);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+            box-shadow: 0 2px 8px var(--card-shadow);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            fill: var(--text-primary);
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 0.7rem 1rem 0.7rem 3rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--card-shadow);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            fill: var(--text-secondary);
+            pointer-events: none;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.7;
+        }
+
+        .theme-toggle {
+            background: var(--bg-secondary);
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--accent);
+            transform: scale(1.05);
+        }
+
+        .theme-toggle svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--text-primary);
+        }
+
+        .btn-primary {
+            padding: 0.7rem 1.5rem;
+            background-color: var(--accent);
+            color: var(--bg-primary);
+            border: 2px solid var(--accent);
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            text-align: center;
+            background: var(--bg-secondary);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .hero .highlight {
+            background: var(--premium-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border: 2px solid var(--accent);
+            background-color: var(--accent);
+            color: var(--bg-primary);
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--accent);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--accent);
+            color: var(--bg-primary);
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat h3 {
+            font-size: 2rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .hero-stat p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* Filter Section */
+        .filter-section {
+            background-color: var(--bg-primary);
+            border-bottom: 1px solid var(--border);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 73px;
+            z-index: 999;
+        }
+
+        .filter-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .filter-label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            background-color: var(--bg-secondary);
+            border: 2px solid var(--border);
+            color: var(--text-primary);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background-color: var(--accent);
+            color: var(--bg-primary);
+            border-color: var(--accent);
+        }
+
+        .sort-dropdown {
+            margin-left: auto;
+            padding: 0.5rem 1rem;
+            background-color: var(--bg-secondary);
+            border: 2px solid var(--border);
+            color: var(--text-primary);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Courses Section */
+        .courses {
+            padding: 3rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .view-toggle {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .view-btn {
+            padding: 0.5rem;
+            background-color: var(--bg-secondary);
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .view-btn:hover,
+        .view-btn.active {
+            background-color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .view-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--text-primary);
+        }
+
+        .view-btn.active svg,
+        .view-btn:hover svg {
+            fill: var(--bg-primary);
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .course-card {
+            background-color: var(--bg-secondary);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid var(--border);
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .course-card:hover {
+            box-shadow: 0 12px 32px var(--card-shadow-hover);
+            transform: translateY(-4px);
+            border-color: var(--accent);
+        }
+
+        .course-image-wrapper {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .course-image {
+            width: 100%;
+            height: 100%;
+            background: var(--premium-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .course-image svg {
+            width: 80px;
+            height: 80px;
+            fill: var(--bg-primary);
+            opacity: 0.9;
+        }
+
+        .course-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.4rem 0.8rem;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .bestseller {
+            background-color: var(--warning);
+            color: #000000;
+        }
+
+        .new-course {
+            background-color: var(--info);
+            color: #ffffff;
+        }
+
+        .play-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .course-card:hover .play-overlay {
+            opacity: 1;
+        }
+
+        .play-overlay svg {
+            width: 24px;
+            height: 24px;
+            fill: #000000;
+            margin-left: 3px;
+        }
+
+        .course-content {
+            padding: 1.5rem;
+        }
+
+        .course-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .course-category {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background-color: var(--bg-tertiary);
+            color: var(--text-primary);
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid var(--border);
+        }
+
+        .wishlist-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.3rem;
+            transition: transform 0.3s;
+        }
+
+        .wishlist-btn:hover {
+            transform: scale(1.2);
+        }
+
+        .wishlist-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: var(--text-primary);
+            stroke-width: 2;
+        }
+
+        .wishlist-btn.active svg {
+            fill: #ff4444;
+            stroke: #ff4444;
+        }
+
+        .course-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            line-height: 1.4;
+            min-height: 2.8rem;
+        }
+
+        .course-instructor {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.8rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .instructor-avatar {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: var(--accent);
+            color: var(--bg-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.7rem;
+        }
+
+        .course-stats {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            color: var(--text-secondary);
+        }
+
+        .stat-item svg {
+            width: 16px;
+            height: 16px;
+            fill: var(--text-secondary);
+        }
+
+        .course-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+        }
+
+        .stars {
+            color: var(--warning);
+        }
+
+        .course-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .course-price {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .current-price {
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: var(--text-tertiary);
+            font-size: 1rem;
+        }
+
+        .discount-badge {
+            padding: 0.2rem 0.5rem;
+            background-color: var(--success);
+            color: white;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .enroll-btn {
+            padding: 0.6rem 1.2rem;
+            background-color: var(--accent);
+            color: var(--bg-primary);
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .enroll-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px var(--card-shadow-hover);
+        }
+
+        /* Premium Features Section */
+        .premium-features {
+            background: var(--premium-gradient);
+            color: var(--bg-primary);
+            padding: 5rem 2rem;
+            margin: 4rem 0;
+        }
+
+        .premium-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .premium-features h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .premium-features > p {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+
+        .premium-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .premium-item {
+            padding: 2rem;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+        }
+
+        [data-theme="dark"] .premium-item {
+            background-color: rgba(0, 0, 0, 0.2);
+            border-color: rgba(0, 0, 0, 0.3);
+        }
+
+        .premium-item:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        [data-theme="dark"] .premium-item:hover {
+            border-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .premium-item svg {
+            width: 50px;
+            height: 50px;
+            margin-bottom: 1rem;
+            fill: var(--bg-primary);
+        }
+
+        .premium-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .premium-item p {
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            padding: 4rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .pricing-card {
+            background-color: var(--bg-secondary);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 40px var(--card-shadow-hover);
+        }
+
+        .pricing-card.featured {
+            border-color: var(--accent);
+            background: var(--premium-gradient);
+            color: var(--bg-primary);
+        }
+
+        .pricing-card.featured * {
+            color: var(--bg-primary) !important;
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 0.5rem 1.5rem;
+            background-color: var(--warning);
+            color: #000000;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .pricing-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-card .price {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 1rem 0;
+        }
+
+        .pricing-card .price span {
+            font-size: 1.5rem;
+        }
+
+        .pricing-card .period {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .pricing-card.featured .period {
+            opacity: 0.9;
+        }
+
+        .features-list {
+            list-style: none;
+            text-align: left;
+            margin: 2rem 0;
+        }
+
+        .features-list li {
+            padding: 0.8rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: var(--text-primary);
+        }
+
+        .pricing-card.featured .features-list li {
+            color: var(--bg-primary);
+        }
+
+        .features-list svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--success);
+            flex-shrink: 0;
+        }
+
+        .pricing-card.featured .features-list svg {
+            fill: var(--bg-primary);
+        }
+
+        .pricing-card .btn {
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .pricing-card.featured .btn {
+            background-color: var(--bg-primary);
+            color: var(--accent);
+            border-color: var(--bg-primary);
+        }
+
+        .pricing-card.featured .btn:hover {
+            background-color: transparent;
+            color: var(--bg-primary);
+            border-color: var(--bg-primary);
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background-color: var(--bg-secondary);
+            padding: 4rem 2rem;
+        }
+
+        .testimonials-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial-card {
+            background-color: var(--bg-primary);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 2px solid var(--border);
+        }
+
+        .testimonial-header {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--premium-gradient);
+            color: var(--bg-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .testimonial-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .testimonial-role {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .testimonial-text {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-rating {
+            color: var(--warning);
+        }
+
+        /* Newsletter */
+        .newsletter {
+            padding: 4rem 2rem;
+            background-color: var(--bg-primary);
+        }
+
+        .newsletter-container {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .newsletter h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .newsletter p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            min-width: 250px;
+            padding: 1rem 1.5rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-section p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--text-primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--bg-primary);
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .social-links svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--text-primary);
+        }
+
+        .social-links a:hover svg {
+            fill: var(--bg-primary);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .mobile-menu-toggle svg {
+            width: 30px;
+            height: 30px;
+            fill: var(--text-primary);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .search-bar {
+                order: 3;
+                flex-basis: 100%;
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: var(--bg-primary);
+                flex-direction: column;
+                padding: 1rem 0;
+                border-bottom: 1px solid var(--border);
+                box-shadow: 0 4px 12px var(--card-shadow);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .filter-container {
+                overflow-x: auto;
+                flex-wrap: nowrap;
+            }
+
+            .sort-dropdown {
+                margin-left: 0;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .newsletter-form input {
+                width: 100%;
+                min-width: auto;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading Skeleton */
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+
+        .skeleton {
+            animation: shimmer 2s infinite linear;
+            background: linear-gradient(to right, var(--bg-secondary) 4%, var(--bg-tertiary) 25%, var(--bg-secondary) 36%);
+            background-size: 1000px 100%;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#" class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24">
+                    <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                </svg>
+                CourseHub Pro
+            </a>
+            
+            <div class="search-bar">
+                <svg class="search-icon" viewBox="0 0 24 24">
+                    <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+                <input type="text" placeholder="Search for courses..." id="searchInput">
+            </div>
+
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                <svg viewBox="0 0 24 24">
+                    <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+                </svg>
+            </button>
+
+            <div class="nav-actions">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#courses">Courses</a></li>
+                    <li><a href="#premium">Premium</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#testimonials">Reviews</a></li>
+                    <li>
+                        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+                            <svg id="themeIcon" viewBox="0 0 24 24">
+                                <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                            </svg>
+                        </button>
+                    </li>
+                    <li><a href="#" class="btn-primary">Sign In</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <h1>Master New Skills with <span class="highlight">Premium Courses</span></h1>
+            <p>Access 1000+ expertly crafted courses, earn certificates, and advance your career with our premium learning platform</p>
+            <div class="cta-buttons">
+                <a href="#courses" class="btn">Explore Courses</a>
+                <a href="#premium" class="btn btn-outline">Go Premium</a>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <h3>100K+</h3>
+                    <p>Active Learners</p>
+                </div>
+                <div class="hero-stat">
+                    <h3>1,200+</h3>
+                    <p>Premium Courses</p>
+                </div>
+                <div class="hero-stat">
+                    <h3>850+</h3>
+                    <p>Expert Instructors</p>
+                </div>
+                <div class="hero-stat">
+                    <h3>98%</h3>
+                    <p>Success Rate</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filter Section -->
+        <section class="filter-section">
+            <div class="filter-container">
+                <div class="filter-group">
+                    <span class="filter-label">Category:</span>
+                    <button class="filter-btn active" onclick="filterCourses('all')">All</button>
+                    <button class="filter-btn" onclick="filterCourses('programming')">Programming</button>
+                    <button class="filter-btn" onclick="filterCourses('design')">Design</button>
+                    <button class="filter-btn" onclick="filterCourses('business')">Business</button>
+                    <button class="filter-btn" onclick="filterCourses('data')">Data Science</button>
+                </div>
+                <select class="sort-dropdown" onchange="sortCourses(this.value)">
+                    <option value="popular">Most Popular</option>
+                    <option value="newest">Newest First</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="rating">Highest Rated</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Courses Section -->
+        <section id="courses" class="courses">
+            <div class="section-header">
+                <h2 class="section-title">Featured Courses</h2>
+                <div class="view-toggle">
+                    <button class="view-btn active" onclick="changeView('grid')">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                    <button class="view-btn" onclick="changeView('list')">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="courses-grid" id="coursesGrid">
+                <!-- Courses will be dynamically loaded here -->
+            </div>
+        </section>
+
+        <!-- Premium Features Section -->
+        <section id="premium" class="premium-features">
+            <div class="premium-container">
+                <div class="premium-badge">
+                    <svg class="premium-icon" viewBox="0 0 24 24">
+                        <path d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                    </svg>
+                    Premium Features
+                </div>
+                <h2>Unlock Your Full Potential</h2>
+                <p>Get unlimited access to all courses, exclusive content, and premium support</p>
+                
+                <div class="premium-grid">
+                    <div class="premium-item">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <h3>Unlimited Access</h3>
+                        <p>Access all 1,200+ courses without restrictions. Learn at your own pace, anytime.</p>
+                    </div>
+                    <div class="premium-item">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <h3>Verified Certificates</h3>
+                        <p>Earn industry-recognized certificates to showcase your achievements.</p>
+                    </div>
+                    <div class="premium-item">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"/>
+                        </svg>
+                        <h3>Priority Support</h3>
+                        <p>Get instant help from our expert support team available 24/7.</p>
+                    </div>
+                    <div class="premium-item">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                        <h3>Downloadable Content</h3>
+                        <p>Download course materials, videos, and resources for offline learning.</p>
+                    </div>
+                    <div class="premium-item">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                        <h3>Exclusive Community</h3>
+                        <p>Join private groups, networking events, and mentor sessions.</p>
+                    </div>
+                    <div class="premium-item">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                        <h3>Early Access</h3>
+                        <p>Be the first to access new courses and exclusive content releases.</p>
+                    </div>
+                </div>
+                
+                <a href="#pricing" class="btn" style="background-color: var(--bg-primary); color: var(--accent); border-color: var(--bg-primary); margin-top: 2rem;">View Pricing Plans</a>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="pricing" class="pricing">
+            <h2 class="section-title">Choose Your Plan</h2>
+            <p style="text-align: center; color: var(--text-secondary); margin-bottom: 1rem;">Start learning today with our flexible pricing options</p>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Free</h3>
+                    <div class="price">$0<span>/mo</span></div>
+                    <p class="period">Perfect for beginners</p>
+                    <ul class="features-list">
+                        <li>
+                            <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+                            Access to 50 free courses
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+                            Basic course materials
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+                            Community forum access
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+                            Certificate of completion
+                        </li>
+                    </ul>
+                    <button class="btn btn-outline">Get Started Free</button>
+                </div>
+
+                <div class="pricing-card featured">
+                    <span class="popular-badge">Most Popular</span>
+                    <h3>Premium</h3>
+                    <div class="price">$29<span>/mo</span></div>
+                    <p class="period">Billed monthly, cancel anytime</p>
+                    <ul class="features-list">
+                        <li>
+                            <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+                            Unlimited course access
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+                            All premium content
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+                            Verified certificates
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+                            Priority 24/7 support
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+                            Downloadable resources
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+                            Exclusive webinars
+                        </li>
+                    </ul>
+                    <button class="btn">Start Premium Trial</button>
+                </div>
+
+                <div class="pricing-card">
+                    <h3>Enterprise</h3>
+                    <div class="price">$99<span>/mo</span></div>
+                    <p class="period">For teams and organizations</p>
+                    <ul class="features-list">
+                        <li>
+                            <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+                            Everything in Premium
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+                            Up to 50 team members
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+                            Custom learning paths
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+                            Analytics & reporting
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+                            Dedicated account manager
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+                            API access & integrations
+                        </li>
+                    </ul>
+                    <button class="btn btn-outline">Contact Sales</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="testimonials">
+            <div class="testimonials-container">
+                <h2 class="section-title">What Our Students Say</h2>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <div class="testimonial-avatar">SM</div>
+                            <div class="testimonial-info">
+                                <h4>Sarah Mitchell</h4>
+                                <p class="testimonial-role">Software Developer</p>
+                            </div>
+                        </div>
+                        <p class="testimonial-text">"CourseHub Pro completely transformed my career. The quality of instruction and the depth of content in their programming courses is outstanding. I landed my dream job within 3 months!"</p>
+                        <div class="testimonial-rating">★★★★★</div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <div class="testimonial-avatar">JC</div>
+                            <div class="testimonial-info">
+                                <h4>James Chen</h4>
+                                <p class="testimonial-role">UI/UX Designer</p>
+                            </div>
+                        </div>
+                        <p class="testimonial-text">"The design courses here are world-class. Instructors are industry veterans who share real-world insights. The premium membership is worth every penny!"</p>
+                        <div class="testimonial-rating">★★★★★</div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <div class="testimonial-avatar">EP</div>
+                            <div class="testimonial-info">
+                                <h4>Emily Parker</h4>
+                                <p class="testimonial-role">Data Scientist</p>
+                            </div>
+                        </div>
+                        <p class="testimonial-text">"I've tried multiple learning platforms, but CourseHub Pro stands out. The certificate I earned helped me transition into data science. Highly recommend the premium plan!"</p>
+                        <div class="testimonial-rating">★★★★★</div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <div class="testimonial-avatar">MR</div>
+                            <div class="testimonial-info">
+                                <h4>Michael Rodriguez</h4>
+                                <p class="testimonial-role">Business Analyst</p>
+                            </div>
+                        </div>
+                        <p class="testimonial-text">"The business courses are practical and immediately applicable. The platform is intuitive, and the support team is incredibly responsive. Best investment in my career!"</p>
+                        <div class="testimonial-rating">★★★★★</div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <div class="testimonial-avatar">LK</div>
+                            <div class="testimonial-info">
+                                <h4>Lisa Kim</h4>
+                                <p class="testimonial-role">Marketing Manager</p>
+                            </div>
+                        </div>
+                        <p class="testimonial-text">"The digital marketing courses are comprehensive and up-to-date. I've implemented strategies from these courses and seen immediate results. Premium features are game-changing!"</p>
+                        <div class="testimonial-rating">★★★★★</div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <div class="testimonial-avatar">DW</div>
+                            <div class="testimonial-info">
+                                <h4>David Wilson</h4>
+                                <p class="testimonial-role">Full Stack Developer</p>
+                            </div>
+                        </div>
+                        <p class="testimonial-text">"From beginner to professional developer in 6 months. The structured learning paths and hands-on projects made all the difference. CourseHub Pro is simply the best!"</p>
+                        <div class="testimonial-rating">★★★★★</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="newsletter">
+            <div class="newsletter-container">
+                <h2>Stay Ahead of the Curve</h2>
+                <p>Subscribe to get exclusive course updates, learning tips, and special offers delivered to your inbox</p>
+                <form class="newsletter-form" onsubmit="handleSubscribe(event)">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit" class="btn">Subscribe Now</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>CourseHub Pro</h3>
+                <p>Empowering learners worldwide with premium, high-quality courses from industry experts. Transform your career today.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="Twitter">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/>
+                            <circle cx="4" cy="4" r="2"/>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                            <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37zm1.5-4.87h.01"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Courses</h3>
+                <ul>
+                    <li><a href="#courses">Web Development</a></li>
+                    <li><a href="#courses">Data Science</a></li>
+                    <li><a href="#courses">UI/UX Design</a></li>
+                    <li><a href="#courses">Digital Marketing</a></li>
+                    <li><a href="#courses">Business & Finance</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="#premium">Premium Features</a></li>
+                    <li><a href="#pricing">Pricing Plans</a></li>
+                    <li><a href="#">Career Paths</a></li>
+                    <li><a href="#">Blog & Articles</a></li>
+                    <li><a href="#">Success Stories</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Become an Instructor</a></li>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 CourseHub Pro. All rights reserved.</p>
+            <ul class="footer-links">
+                <li><a href="#">Terms of Service</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Cookie Policy</a></li>
+            </ul>
+        </div>
+    </footer>
+    </footer>
+
+    <script>
+        // Course Data
+        const courses = [
+            {
+                id: 1,
+                title: "Complete Web Development Bootcamp 2026",
+                category: "programming",
+                instructor: "Sarah Johnson",
+                rating: 4.9,
+                reviews: 15234,
+                students: 85430,
+                duration: "42h",
+                currentPrice: 39.99,
+                originalPrice: 199.99,
+                discount: 80,
+                badge: "bestseller",
+                isPremium: false,
+                description: "Master HTML, CSS, JavaScript, React, Node.js, and MongoDB to build modern web applications",
+                icon: '<path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>'
+            },
+            {
+                id: 2,
+                title: "Data Science & Machine Learning Masterclass",
+                category: "data",
+                instructor: "Dr. Michael Chen",
+                rating: 4.8,
+                reviews: 9876,
+                students: 52340,
+                duration: "38h",
+                currentPrice: 49.99,
+                originalPrice: 179.99,
+                discount: 72,
+                badge: "new",
+                isPremium: true,
+                description: "Learn Python, Pandas, NumPy, Matplotlib, Scikit-learn, and TensorFlow for data analysis and ML",
+                icon: '<path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>'
+            },
+            {
+                id: 3,
+                title: "UI/UX Design Professional Certificate",
+                category: "design",
+                instructor: "Emily Roberts",
+                rating: 4.9,
+                reviews: 7654,
+                students: 41230,
+                duration: "28h",
+                currentPrice: 34.99,
+                originalPrice: 149.99,
+                discount: 77,
+                badge: "bestseller",
+                isPremium: true,
+                description: "Master Figma, Adobe XD, user research, prototyping, and design thinking principles",
+                icon: '<path d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>'
+            },
+            {
+                id: 4,
+                title: "Digital Marketing & SEO Masterclass 2026",
+                category: "business",
+                instructor: "David Miller",
+                rating: 4.7,
+                reviews: 11234,
+                students: 67890,
+                duration: "32h",
+                currentPrice: 29.99,
+                originalPrice: 159.99,
+                discount: 81,
+                badge: "bestseller",
+                isPremium: false,
+                description: "Learn SEO, Google Ads, Facebook Ads, email marketing, and content strategy",
+                icon: '<path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>'
+            },
+            {
+                id: 5,
+                title: "Python for Data Analysis & Automation",
+                category: "programming",
+                instructor: "Lisa Anderson",
+                rating: 4.8,
+                reviews: 8765,
+                students: 45670,
+                duration: "26h",
+                currentPrice: 44.99,
+                originalPrice: 169.99,
+                discount: 74,
+                badge: "new",
+                isPremium: true,
+                description: "Master Python programming, data manipulation, web scraping, and process automation",
+                icon: '<path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>'
+            },
+            {
+                id: 6,
+                title: "Advanced React & Next.js Development",
+                category: "programming",
+                instructor: "James Wilson",
+                rating: 4.9,
+                reviews: 6543,
+                students: 34560,
+                duration: "36h",
+                currentPrice: 54.99,
+                originalPrice: 189.99,
+                discount: 71,
+                badge: "bestseller",
+                isPremium: true,
+                description: "Build production-ready React applications with Next.js, TypeScript, and modern tools",
+                icon: '<path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>'
+            },
+            {
+                id: 7,
+                title: "Complete Business Analytics Course",
+                category: "business",
+                instructor: "Robert Taylor",
+                rating: 4.7,
+                reviews: 5432,
+                students: 28900,
+                duration: "24h",
+                currentPrice: 39.99,
+                originalPrice: 139.99,
+                discount: 71,
+                badge: "",
+                isPremium: false,
+                description: "Learn Excel, Power BI, SQL, and business intelligence for data-driven decisions",
+                icon: '<path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>'
+            },
+            {
+                id: 8,
+                title: "Graphic Design Fundamentals with Adobe CC",
+                category: "design",
+                instructor: "Amanda White",
+                rating: 4.8,
+                reviews: 9876,
+                students: 51230,
+                duration: "30h",
+                currentPrice: 34.99,
+                originalPrice: 154.99,
+                discount: 77,
+                badge: "",
+                isPremium: true,
+                description: "Master Photoshop, Illustrator, and InDesign for professional graphic design",
+                icon: '<path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>'
+            },
+            {
+                id: 9,
+                title: "Cloud Computing with AWS Certified",
+                category: "programming",
+                instructor: "Kevin Brown",
+                rating: 4.9,
+                reviews: 7890,
+                students: 39450,
+                duration: "40h",
+                currentPrice: 59.99,
+                originalPrice: 199.99,
+                discount: 70,
+                badge: "new",
+                isPremium: true,
+                description: "Master AWS services, cloud architecture, and prepare for AWS certification exams",
+                icon: '<path d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>'
+            },
+            {
+                id: 10,
+                title: "Artificial Intelligence & Deep Learning",
+                category: "data",
+                instructor: "Dr. Rachel Green",
+                rating: 4.9,
+                reviews: 6234,
+                students: 31200,
+                duration: "45h",
+                currentPrice: 64.99,
+                originalPrice: 219.99,
+                discount: 70,
+                badge: "bestseller",
+                isPremium: true,
+                description: "Learn neural networks, computer vision, NLP, and build AI applications with TensorFlow",
+                icon: '<path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>'
+            },
+            {
+                id: 11,
+                title: "Mobile App Development with React Native",
+                category: "programming",
+                instructor: "Daniel Martinez",
+                rating: 4.8,
+                reviews: 8765,
+                students: 43210,
+                duration: "34h",
+                currentPrice: 49.99,
+                originalPrice: 174.99,
+                discount: 71,
+                badge: "",
+                isPremium: true,
+                description: "Build iOS and Android apps with React Native, Expo, and Redux",
+                icon: '<path d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>'
+            },
+            {
+                id: 12,
+                title: "Product Management Masterclass",
+                category: "business",
+                instructor: "Jennifer Lee",
+                rating: 4.7,
+                reviews: 5678,
+                students: 27890,
+                duration: "22h",
+                currentPrice: 44.99,
+                originalPrice: 149.99,
+                discount: 70,
+                badge: "new",
+                isPremium: false,
+                description: "Learn product strategy, roadmap planning, and agile methodologies for product managers",
+                icon: '<path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>'
+            }
+        ];
+
+        let currentFilter = 'all';
+        let currentSort = 'popular';
+        let wishlist = new Set();
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeTheme();
+            loadCourses();
+            setupSearch();
+        });
+
+        // Theme Management
+        function initializeTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.body.setAttribute('data-theme', savedTheme);
+            updateThemeIcon(savedTheme);
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        }
+
+        function updateThemeIcon(theme) {
+            const icon = document.getElementById('themeIcon');
+            if (theme === 'dark') {
+                icon.innerHTML = '<path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>';
+            } else {
+                icon.innerHTML = '<path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>';
+            }
+        }
+
+        // Course Management
+        function loadCourses() {
+            let filteredCourses = filterCourses(courses, currentFilter);
+            let sortedCourses = sortCourses(filteredCourses, currentSort);
+            renderCourses(sortedCourses);
+        }
+
+        function filterCourses(coursesArray, filter) {
+            if (filter === 'all') return coursesArray;
+            return coursesArray.filter(course => course.category === filter);
+        }
+
+        function sortCourses(coursesArray, sortType) {
+            const sorted = [...coursesArray];
+            
+            switch(sortType) {
+                case 'popular':
+                    return sorted.sort((a, b) => b.students - a.students);
+                case 'newest':
+                    return sorted.sort((a, b) => (b.badge === 'new' ? 1 : 0) - (a.badge === 'new' ? 1 : 0));
+                case 'price-low':
+                    return sorted.sort((a, b) => a.currentPrice - b.currentPrice);
+                case 'price-high':
+                    return sorted.sort((a, b) => b.currentPrice - a.currentPrice);
+                case 'rating':
+                    return sorted.sort((a, b) => b.rating - a.rating);
+                default:
+                    return sorted;
+            }
+        }
+
+        function renderCourses(coursesArray) {
+            const grid = document.getElementById('coursesGrid');
+            grid.innerHTML = '';
+            
+            coursesArray.forEach(course => {
+                const courseCard = createCourseCard(course);
+                grid.appendChild(courseCard);
+            });
+        }
+
+        function createCourseCard(course) {
+            const card = document.createElement('div');
+            card.className = 'course-card';
+            card.setAttribute('data-category', course.category);
+            
+            const badgeHTML = course.badge ? `
+                <span class="course-badge ${course.badge === 'bestseller' ? 'bestseller' : 'new-course'}">
+                    ${course.badge === 'bestseller' ? 'Bestseller' : 'New'}
+                </span>
+            ` : '';
+
+            const premiumBadgeHTML = course.isPremium ? `
+                <div class="premium-badge" style="position: absolute; top: 1rem; left: 1rem;">
+                    <svg class="premium-icon" viewBox="0 0 24 24">
+                        <path d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                    </svg>
+                    PRO
+                </div>
+            ` : '';
+            
+            card.innerHTML = `
+                <div class="course-image-wrapper">
+                    <div class="course-image">
+                        <svg viewBox="0 0 24 24">
+                            ${course.icon}
+                        </svg>
+                    </div>
+                    ${badgeHTML}
+                    ${premiumBadgeHTML}
+                    <div class="play-overlay">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M5 3l14 9-14 9V3z"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="course-content">
+                    <div class="course-header">
+                        <span class="course-category">${capitalizeFirst(course.category)}</span>
+                        <button class="wishlist-btn" onclick="toggleWishlist(${course.id}, event)" aria-label="Add to wishlist">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <h3>${course.title}</h3>
+                    <div class="course-instructor">
+                        <div class="instructor-avatar">${course.instructor.split(' ').map(n => n[0]).join('')}</div>
+                        <span>${course.instructor}</span>
+                    </div>
+                    <div class="course-stats">
+                        <div class="stat-item">
+                            <svg viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            ${course.duration}
+                        </div>
+                        <div class="stat-item">
+                            <svg viewBox="0 0 24 24"><path d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                            ${formatNumber(course.students)}
+                        </div>
+                    </div>
+                    <div class="course-footer">
+                        <div>
+                            <div class="course-rating">
+                                <span class="stars">★</span>
+                                <strong>${course.rating}</strong>
+                                <span style="color: var(--text-secondary);">(${formatNumber(course.reviews)})</span>
+                            </div>
+                            <div class="course-price">
+                                <span class="current-price">$${course.currentPrice}</span>
+                                <span class="original-price">$${course.originalPrice}</span>
+                                <span class="discount-badge">${course.discount}% OFF</span>
+                            </div>
+                        </div>
+                        <button class="enroll-btn" onclick="enrollCourse(${course.id})">Enroll Now</button>
+                    </div>
+                </div>
+            `;
+            
+            return card;
+        }
+
+        function filterCoursesAction(category) {
+            currentFilter = category;
+            
+            // Update active filter button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            loadCourses();
+        }
+
+        function sortCourses(sortType) {
+            currentSort = sortType;
+            loadCourses();
+        }
+
+        function enrollCourse(courseId) {
+            const course = courses.find(c => c.id === courseId);
+            alert(`🎉 Great choice! You're about to enroll in:\n\n"${course.title}"\n\nPrice: $${course.currentPrice}\n\nClick OK to proceed to checkout.`);
+        }
+
+        function toggleWishlist(courseId, event) {
+            event.stopPropagation();
+            const btn = event.currentTarget;
+            
+            if (wishlist.has(courseId)) {
+                wishlist.delete(courseId);
+                btn.classList.remove('active');
+            } else {
+                wishlist.add(courseId);
+                btn.classList.add('active');
+            }
+        }
+
+        // Search Functionality
+        function setupSearch() {
+            const searchInput = document.getElementById('searchInput');
+            let debounceTimer;
+            
+            searchInput.addEventListener('input', (e) => {
+                clearTimeout(debounceTimer);
+                debounceTimer = setTimeout(() => {
+                    searchCourses(e.target.value);
+                }, 300);
+            });
+        }
+
+        function searchCourses(query) {
+            if (!query.trim()) {
+                loadCourses();
+                return;
+            }
+            
+            const searchTerm = query.toLowerCase();
+            const filtered = courses.filter(course => 
+                course.title.toLowerCase().includes(searchTerm) ||
+                course.description.toLowerCase().includes(searchTerm) ||
+                course.instructor.toLowerCase().includes(searchTerm) ||
+                course.category.toLowerCase().includes(searchTerm)
+            );
+            
+            renderCourses(filtered);
+        }
+
+        // View Toggle
+        function changeView(viewType) {
+            const grid = document.getElementById('coursesGrid');
+            const buttons = document.querySelectorAll('.view-btn');
+            
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.closest('.view-btn').classList.add('active');
+            
+            if (viewType === 'list') {
+                grid.style.gridTemplateColumns = '1fr';
+            } else {
+                grid.style.gridTemplateColumns = 'repeat(auto-fill, minmax(320px, 1fr))';
+            }
+        }
+
+        // Mobile Menu
+        function toggleMobileMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // Newsletter
+        function handleSubscribe(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('input[type="email"]').value;
+            alert(`✅ Success! You're now subscribed with ${email}!\n\nYou'll receive:\n• Exclusive course updates\n• Learning tips & tricks\n• Special offers & discounts\n• Industry insights\n\nWelcome to CourseHub Pro!`);
+            event.target.reset();
+        }
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    document.getElementById('navLinks').classList.remove('active');
+                }
+            });
+        });
+
+        // Utility Functions
+        function capitalizeFirst(string) {
+            return string.charAt(0).toUpperCase() + string.slice(1);
+        }
+
+        function formatNumber(num) {
+            if (num >= 1000) {
+                return (num / 1000).toFixed(1) + 'K';
+            }
+            return num.toString();
+        }
+
+        // Scroll Animation Observer
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.course-card, .feature-card, .testimonial-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
